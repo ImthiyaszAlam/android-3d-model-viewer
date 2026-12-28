@@ -16,7 +16,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.infusory.modelviewer.model.ModelCardState
 
-/** Draws part labels and leader lines over the model surface. */
 @Composable
 fun LabelLayer(card: ModelCardState, modifier: Modifier = Modifier) {
     if (!card.labelsVisible) return
@@ -26,8 +25,7 @@ fun LabelLayer(card: ModelCardState, modifier: Modifier = Modifier) {
     val labelStyle = TextStyle(color = textColor, fontSize = 12.sp)
 
     Canvas(modifier.fillMaxSize()) {
-        // Reading labelTick here makes this draw pass rerun each rendered frame,
-        // so the labels follow the model without recomposing.
+
         @Suppress("UNUSED_VARIABLE")
         val tick = card.labelTick
 
@@ -39,8 +37,7 @@ fun LabelLayer(card: ModelCardState, modifier: Modifier = Modifier) {
             val point = card.projectLabel(label.world) ?: return@forEachIndexed
             val anchor = Offset(point.x, point.y)
 
-            // A fixed fan-out keeps neighbouring labels apart. It is not full collision avoidance.
-            val onLeft = anchor.x < size.width / 2f
+          val onLeft = anchor.x < size.width / 2f
             val direction = if (onLeft) -1f else 1f
             val row = (index % 4) - 1.5f
             val end = Offset(anchor.x + direction * leader, anchor.y + row * rowSpacing)

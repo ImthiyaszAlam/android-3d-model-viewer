@@ -16,10 +16,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/**
- * Owns the Filament resources and the list of cards. Native objects live here rather than in
- * the composables, so they are freed exactly once and survive rotation.
- */
 class ModelViewerViewModel(application: Application) : AndroidViewModel(application) {
 
     private val host = FilamentHost()

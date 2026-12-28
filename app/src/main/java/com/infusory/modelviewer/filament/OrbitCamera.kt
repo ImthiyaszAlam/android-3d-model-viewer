@@ -3,10 +3,7 @@ package com.infusory.modelviewer.filament
 import kotlin.math.cos
 import kotlin.math.sin
 
-/**
- * Orbit state around a model's centre. Rotation changes yaw and pitch;
- * zoom scales the distance from the centre.
- */
+
 class OrbitCamera {
     var yaw = 0.6f
         private set
@@ -20,7 +17,6 @@ class OrbitCamera {
         pitch = (pitch + dyPx * ROTATE_SPEED).coerceIn(-MAX_PITCH, MAX_PITCH)
     }
 
-    /** A factor above 1 means fingers are spreading, so the camera moves closer. */
     fun zoomBy(factor: Float) {
         zoom = (zoom / factor).coerceIn(MIN_ZOOM, MAX_ZOOM)
     }

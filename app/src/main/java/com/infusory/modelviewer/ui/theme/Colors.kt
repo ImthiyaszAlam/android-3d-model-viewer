@@ -30,6 +30,3 @@ val ModelViewerColors = darkColorScheme(
     outline = Outline,
     outlineVariant = Color(0x1FFFFFFF),
 )
-
-/** Exposed so the Filament clear colour matches the Compose canvas. */
-val CanvasColor = Canvas

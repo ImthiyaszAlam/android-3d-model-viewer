@@ -16,11 +16,7 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import kotlin.math.max
 
-/**
- * Owns every Filament object for one model: swap chain, view, scene, camera, lights and asset.
- * The asset root stays untransformed, so only the camera moves and label positions
- * match the glTF node positions exactly.
- */
+
 class ModelRenderer(host: FilamentHost, glb: ByteArray) {
 
     private val engine: Engine = host.engine
@@ -104,10 +100,8 @@ class ModelRenderer(host: FilamentHost, glb: ByteArray) {
         view.viewport = Viewport(0, 0, width, height)
     }
 
-    /** Rotates the model. Deltas are in pixels. */
     fun rotate(dxPx: Float, dyPx: Float) = orbit.rotate(dxPx, dyPx)
 
-    /** Zooms the model. A factor above 1 zooms in. */
     fun zoom(factor: Float) = orbit.zoomBy(factor)
 
     fun render() {
@@ -120,7 +114,6 @@ class ModelRenderer(host: FilamentHost, glb: ByteArray) {
         }
     }
 
-    /** Projects a point in model space to pixel coordinates on the surface, or null if it is behind the camera. */
     fun project(world: FloatArray): PointF? {
         val eye = orbit.eye(center, baseDistance)
         val viewMatrix = Math3D.lookAt(eye, center, UP)

@@ -47,6 +47,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.infusory.modelviewer.model.ModelAsset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import com.infusory.modelviewer.viewmodel.ModelViewerViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -54,6 +57,9 @@ import com.infusory.modelviewer.viewmodel.ModelViewerViewModel
 fun ModelViewerScreen(viewModel: ModelViewerViewModel = viewModel()) {
     val context = LocalContext.current
     var pickerOpen by remember { mutableStateOf(false) }
+
+    val density = LocalDensity.current
+    var canvasDp by remember { mutableStateOf(Size.Zero) }
 
     LaunchedEffect(viewModel.errorMessage) {
         viewModel.errorMessage?.let {
@@ -110,11 +116,20 @@ fun ModelViewerScreen(viewModel: ModelViewerViewModel = viewModel()) {
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
+                .onSizeChanged { px ->
+                    canvasDp = with(density) {
+                        Size(px.width.toDp().value, px.height.toDp().value)
+                    }
+                }
                 .background(MaterialTheme.colorScheme.background),
         ) {
             viewModel.cards.forEach { card ->
                 key(card.id) {
-                    ModelCard(card = card, onClose = { viewModel.removeCard(card) })
+                    ModelCard(
+                        card = card,
+                        canvasDp = canvasDp,          // add this line
+                        onClose = { viewModel.removeCard(card) },
+                    )
                 }
             }
         }

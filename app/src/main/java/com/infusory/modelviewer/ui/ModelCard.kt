@@ -2,7 +2,6 @@ package com.infusory.modelviewer.ui
 
 import android.view.SurfaceHolder
 import android.view.SurfaceView
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -12,7 +11,6 @@ import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,7 +24,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -37,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.PointerInputScope
@@ -51,18 +49,17 @@ import com.infusory.modelviewer.model.ModelCardState
 
 private const val FRAME_INTERVAL_NS = 1_000_000_000L / 30 // cap rendering at 30 fps
 
-/**
- * One model in its own card. Normal mode: one-finger drag moves the card, pinch resizes it.
- * Interaction mode: one-finger drag rotates the model, pinch zooms it. The card stays still.
- */
-
 @Composable
 fun ModelCard(
     card: ModelCardState,
+    canvasDp: Size,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val density = LocalDensity.current.density
+
+    // Pull the card back inside the screen whenever the screen size changes.
+    LaunchedEffect(canvasDp) { card.fitTo(canvasDp) }
 
     LaunchedEffect(card) {
         var lastFrameNs = 0L
@@ -81,14 +78,16 @@ fun ModelCard(
             .offset(card.x.dp, card.y.dp)
             .size(card.widthDp.dp, card.heightDp.dp)
             .clip(RoundedCornerShape(12.dp))
-            .background(Color.Black)
-            .pointerInput(card) { cardGestures(card, density) }
+            .background(Color.Black),
     ) {
         Column(Modifier.fillMaxSize()) {
-            // The model and its labels get all the space above the controls.
-            Box(Modifier
-                .weight(1f)
-                .fillMaxWidth()) {
+            // Only the model area responds to drag and pinch, so the chips never move the card.
+            Box(
+                Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .pointerInput(card, canvasDp) { cardGestures(card, density, canvasDp) },
+            ) {
                 ModelSurface(card)
                 LabelLayer(card)
             }
@@ -111,9 +110,8 @@ private fun ModelSurface(card: ModelCardState) {
                         holder: SurfaceHolder,
                         format: Int,
                         width: Int,
-                        height: Int
-                    ) =
-                        card.resizeSurface(width, height)
+                        height: Int,
+                    ) = card.resizeSurface(width, height)
 
                     override fun surfaceDestroyed(holder: SurfaceHolder) =
                         card.detachSurface()
@@ -122,7 +120,6 @@ private fun ModelSurface(card: ModelCardState) {
         },
     )
 }
-
 
 @Composable
 private fun CardControls(card: ModelCardState, onClose: () -> Unit) {
@@ -235,13 +232,12 @@ private fun IconChip(
     }
 }
 
-
-
-/**
- * Routes gestures by pointer count: one finger drags, two or more fingers pinch.
- * Pinch and drag never run together, so the two modes cannot mix.
- */
-private suspend fun PointerInputScope.cardGestures(card: ModelCardState, density: Float) {
+/** One finger drags (or rotates in interaction mode). Two or more fingers pinch (or zoom). */
+private suspend fun PointerInputScope.cardGestures(
+    card: ModelCardState,
+    density: Float,
+    canvasDp: Size,
+) {
     awaitEachGesture {
         awaitFirstDown()
         do {
@@ -250,7 +246,7 @@ private suspend fun PointerInputScope.cardGestures(card: ModelCardState, density
             when {
                 pressed.size >= 2 -> {
                     val zoom = event.calculateZoom()
-                    if (zoom != 1f) card.pinch(zoom)
+                    if (zoom != 1f) card.pinch(zoom, canvasDp)
                     event.changes.forEach { if (it.positionChanged()) it.consume() }
                 }
 
@@ -258,7 +254,7 @@ private suspend fun PointerInputScope.cardGestures(card: ModelCardState, density
                     val change = pressed.first()
                     val delta = change.positionChange()
                     if (delta != Offset.Zero) {
-                        card.drag(delta, density)
+                        card.drag(delta, density, canvasDp)
                         change.consume()
                     }
                 }

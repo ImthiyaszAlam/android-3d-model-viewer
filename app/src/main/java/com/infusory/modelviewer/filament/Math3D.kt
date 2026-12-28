@@ -2,8 +2,6 @@ package com.infusory.modelviewer.filament
 
 import kotlin.math.sqrt
 import kotlin.math.tan
-
-/** Column-major 4x4 helpers using the OpenGL and Filament conventions. */
 object Math3D {
 
     fun lookAt(eye: FloatArray, center: FloatArray, up: FloatArray): FloatArray {
@@ -28,7 +26,6 @@ object Math3D {
         )
     }
 
-    /** Returns a * b. */
     fun multiply(a: FloatArray, b: FloatArray): FloatArray {
         val out = FloatArray(16)
         for (column in 0..3) for (row in 0..3) {
@@ -39,12 +36,10 @@ object Math3D {
         return out
     }
 
-    /** Returns m * v for a vec4. */
     fun transform(m: FloatArray, v: FloatArray): FloatArray = FloatArray(4) { row ->
         m[row] * v[0] + m[4 + row] * v[1] + m[8 + row] * v[2] + m[12 + row] * v[3]
     }
 
-    /** Builds translation * rotation * scale from a position, a unit quaternion (x, y, z, w) and a scale. */
     fun fromTRS(t: FloatArray, q: FloatArray, s: FloatArray): FloatArray {
         val x = q[0]; val y = q[1]; val z = q[2]; val w = q[3]
         val xx = x * x; val yy = y * y; val zz = z * z

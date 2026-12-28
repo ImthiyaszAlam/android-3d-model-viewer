@@ -5,15 +5,9 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
-
-/** A label's text and its node's position in model space. */
 class LabelPoint(val text: String, val world: FloatArray)
 
-/**
- * Reads the JSON chunk of a .glb and returns every node with extras.prop.
- * World positions are accumulated down the node hierarchy, which matches where
- * Filament places each part.
- */
+
 object GlbLabelParser {
     private const val GLB_MAGIC = 0x46546C67   // "glTF"
     private const val CHUNK_JSON = 0x4E4F534A  // "JSON"
