@@ -63,6 +63,7 @@ MERGED from [androidx.annotation:annotation-experimental:1.4.1] C:\Users\Jaspree
 application
 ADDED from C:\Users\Jaspreet\Desktop\android-3d-model-viewer\app\src\main\AndroidManifest.xml:4:5-18:19
 INJECTED from C:\Users\Jaspreet\Desktop\android-3d-model-viewer\app\src\main\AndroidManifest.xml:4:5-18:19
+INJECTED from C:\Users\Jaspreet\Desktop\android-3d-model-viewer\app\src\main\AndroidManifest.xml:4:5-18:19
 MERGED from [androidx.compose.ui:ui-tooling-android:1.7.2] C:\Users\Jaspreet\.gradle\caches\9.6.0\transforms\e44391c2c5ee7ac6b0fd4f3bf08fa352\transformed\ui-tooling-release\AndroidManifest.xml:22:5-26:19
 MERGED from [androidx.compose.ui:ui-tooling-android:1.7.2] C:\Users\Jaspreet\.gradle\caches\9.6.0\transforms\e44391c2c5ee7ac6b0fd4f3bf08fa352\transformed\ui-tooling-release\AndroidManifest.xml:22:5-26:19
 MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\Jaspreet\.gradle\caches\9.6.0\transforms\d12f48ba155d9795b4a854aedc5580a9\transformed\emoji2-1.3.0\AndroidManifest.xml:23:5-33:19
@@ -85,6 +86,8 @@ MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Jaspreet\.gradle\c
 		ADDED from C:\Users\Jaspreet\Desktop\android-3d-model-viewer\app\src\main\AndroidManifest.xml:7:9-41
 	android:hardwareAccelerated
 		ADDED from C:\Users\Jaspreet\Desktop\android-3d-model-viewer\app\src\main\AndroidManifest.xml:6:9-43
+	android:testOnly
+		INJECTED from C:\Users\Jaspreet\Desktop\android-3d-model-viewer\app\src\main\AndroidManifest.xml
 	android:allowBackup
 		ADDED from C:\Users\Jaspreet\Desktop\android-3d-model-viewer\app\src\main\AndroidManifest.xml:5:9-36
 	android:theme
@@ -105,6 +108,14 @@ category#android.intent.category.LAUNCHER
 ADDED from C:\Users\Jaspreet\Desktop\android-3d-model-viewer\app\src\main\AndroidManifest.xml:15:17-77
 	android:name
 		ADDED from C:\Users\Jaspreet\Desktop\android-3d-model-viewer\app\src\main\AndroidManifest.xml:15:27-74
+profileable
+INJECTED from C:\Users\Jaspreet\Desktop\android-3d-model-viewer\app\src\main\AndroidManifest.xml reason: profileable injection requested
+INJECTED from C:\Users\Jaspreet\Desktop\android-3d-model-viewer\app\src\main\AndroidManifest.xml
+INJECTED from C:\Users\Jaspreet\Desktop\android-3d-model-viewer\app\src\main\AndroidManifest.xml
+	android:enabled
+		INJECTED from C:\Users\Jaspreet\Desktop\android-3d-model-viewer\app\src\main\AndroidManifest.xml
+	android:shell
+		INJECTED from C:\Users\Jaspreet\Desktop\android-3d-model-viewer\app\src\main\AndroidManifest.xml
 uses-sdk
 INJECTED from C:\Users\Jaspreet\Desktop\android-3d-model-viewer\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from C:\Users\Jaspreet\Desktop\android-3d-model-viewer\app\src\main\AndroidManifest.xml
