@@ -47,7 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.infusory.modelviewer.model.ModelCardState
 
-private const val FRAME_INTERVAL_NS = 1_000_000_000L / 30 // cap rendering at 30 fps
+private const val FRAME_INTERVAL_NS = 1_000_000_000L / 15 // cap rendering at 30 fps
 
 @Composable
 fun ModelCard(

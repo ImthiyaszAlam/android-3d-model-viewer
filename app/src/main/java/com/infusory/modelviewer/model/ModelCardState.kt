@@ -36,10 +36,12 @@ class ModelCardState(
     var labelTick by mutableIntStateOf(0)
         private set
 
-    /** Normal mode moves the card, keeping it on screen. Interaction mode rotates the model. */
+    private var needsRender = true
+
     fun drag(deltaPx: Offset, density: Float, canvasDp: Size) {
         if (interactionMode) {
             renderer.rotate(deltaPx.x, deltaPx.y)
+            needsRender = true
         } else {
             x += deltaPx.x / density
             y += deltaPx.y / density
@@ -47,30 +49,42 @@ class ModelCardState(
         }
     }
 
-    /** Normal mode resizes the card, keeping its proportions and the screen limits. Interaction mode zooms the model. */
     fun pinch(factor: Float, canvasDp: Size) {
         if (interactionMode) {
             renderer.zoom(factor)
+            needsRender = true
             return
         }
         val aspect = heightDp / widthDp
         val newWidth = (widthDp * factor).coerceIn(MIN_DP, maxWidth(canvasDp, aspect))
         widthDp = newWidth
         heightDp = newWidth * aspect
+        needsRender = true
         keepOnScreen(canvasDp)
     }
 
-    /** Shrinks the card if it no longer fits, then moves it back inside the canvas. Call when the canvas size changes. */
     fun fitTo(canvasDp: Size) {
-        if (canvasDp.width <= 0f || canvasDp.height <= 0f) return // not measured yet
+        if (canvasDp.width <= 0f || canvasDp.height <= 0f) return
         val aspect = heightDp / widthDp
         val limit = maxWidth(canvasDp, aspect)
         if (widthDp > limit) {
             widthDp = limit
             heightDp = limit * aspect
         }
+        needsRender = true
         keepOnScreen(canvasDp)
     }
+
+    fun attachSurface(surface: Surface) {
+        needsRender = true
+        renderer.attachSurface(surface)
+    }
+
+    fun resizeSurface(width: Int, height: Int) {
+        needsRender = true
+        renderer.resize(width, height)
+    }
+
 
     /** The largest width where both the card's width and its scaled height fit on the canvas. */
     private fun maxWidth(canvasDp: Size, aspect: Float): Float {
@@ -89,9 +103,6 @@ class ModelCardState(
         if (labelsVisible) labelTick++
     }
 
-    fun attachSurface(surface: Surface) = renderer.attachSurface(surface)
-
-    fun resizeSurface(width: Int, height: Int) = renderer.resize(width, height)
 
     fun detachSurface() = renderer.detachSurface()
 
