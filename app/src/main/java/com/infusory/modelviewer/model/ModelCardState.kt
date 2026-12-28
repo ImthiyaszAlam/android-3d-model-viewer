@@ -19,6 +19,7 @@ class ModelCardState(
     val labels: List<LabelPoint>,
     initialX: Float,
     initialY: Float,
+    initialSize: Float,
 ) {
     var x by mutableFloatStateOf(initialX)
         private set

@@ -138,7 +138,7 @@ fun ModelViewerScreen(viewModel: ModelViewerViewModel = viewModel()) {
     if (pickerOpen) {
         ModelPicker(
             onPick = {
-                viewModel.addModel(it)
+                viewModel.addModel(it, canvasDp)
                 pickerOpen = false
             },
             onDismiss = { pickerOpen = false },
