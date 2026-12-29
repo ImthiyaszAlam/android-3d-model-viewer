@@ -59,9 +59,9 @@ Measured with Android Studio's Profiler, using Capture System Activities (System
 
 ### Test device
 
-| Device | RAM | Android version |
-| Galaxy F06 5G | 6 GB | 16 |
-
+| Device | RAM | Android version | Notes |
+|---|---|---|---|
+| Galaxy F06 5G | 6 GB | 17 | Debug build, five models |
 ## Trade-offs
 
 - Each card has its own `SurfaceView`. This keeps cards independent and simple to move and resize, at the cost of one surface per model.
