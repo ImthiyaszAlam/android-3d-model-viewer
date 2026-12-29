@@ -2,7 +2,6 @@
 
 An Android app built with Kotlin, Jetpack Compose and Google Filament. It shows several 3D `.glb` models on one screen at the same time. Each model sits in its own card that can be dragged, resized, and switched into an interaction mode, where a drag rotates the model and a pinch zooms it. Part labels are read from each model's own file.
 
-> Built as a Level 1 technical screening task for Infusory Future Tech Labs.
 
 ## Features
 
@@ -29,30 +28,7 @@ An Android app built with Kotlin, Jetpack Compose and Google Filament. It shows 
 | State | ViewModel with Compose state |
 | Min SDK | 24 (Android 7.0) |
 
-## Project structure
 
-```
-app/src/main/java/com/infusory/modelviewer/
-├── MainActivity.kt
-├── filament/          Native rendering only
-│   ├── FilamentHost.kt       Shared engine and glTF loaders
-│   ├── ModelRenderer.kt      Per-model swap chain, view, scene, camera, asset
-│   ├── OrbitCamera.kt        Yaw, pitch and zoom around the model centre
-│   └── Math3D.kt             Matrix helpers for label projection
-├── model/             Data and state
-│   ├── ModelAsset.kt         The five bundled models
-│   ├── GlbLabelParser.kt     Reads extras.prop and computes node positions
-│   ├── CardLayout.kt         Two-column grid slots for new cards
-│   └── ModelCardState.kt     UI state for one card, including redraw tracking
-├── viewmodel/
-│   └── ModelViewerViewModel.kt   Owns every native resource
-└── ui/                Compose only
-    ├── ModelViewerScreen.kt  Scaffold, top bar, FAB and picker
-    ├── ModelCard.kt          Gestures, surface, render loop and controls
-    └── LabelLayer.kt         Label drawing on a Compose Canvas
-```
-
-Native objects are owned by the ViewModel, so they are freed once and survive rotation. Composables only read state and send events.
 
 ## Performance decisions
 
