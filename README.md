@@ -62,7 +62,7 @@ Measured with Android Studio's Profiler, using Capture System Activities (System
 
 | Device | RAM | Android version | Notes |
 |---|---|---|---|
-| [Galaxy F06 5G] | [6 GB] | [17] | Debug build, five models |
+| Galaxy F06 5G | 6 GB | 17 | Debug build, five models |
 
 ## Trade-offs
 
