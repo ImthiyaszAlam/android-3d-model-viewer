@@ -78,6 +78,17 @@ Measured with Android Studio's Profiler, using Capture System Activities (System
 - Labels assume the model's root node has no transform. All five bundled files meet this.
 - Testing was done on one device. Results on a 2 to 3 GB phone may differ.
 
+Here's just the "What I would improve with more time" section, ready to paste into your README:
+
+
+## What I would improve with more time
+
+- **Lower-resolution rendering during gestures:** render at reduced resolution while rotating or zooming, then restore full resolution when the gesture ends.
+- **Label collision avoidance:** adjust label positions so dense models don't produce overlapping labels.
+- **Faster model loading:** reduce the main-thread cost of creating the Filament asset to remove the loading jank.
+- **Testing on low-end hardware:** measure on 2–3 GB devices and tune the frame cap and render scale from those results.
+- **Automated tests:** add unit tests for the mode and gesture logic, and instrumentation tests for model add and close.
+
 ## Demo
 
 Video walkthrough: [link once recorded]
