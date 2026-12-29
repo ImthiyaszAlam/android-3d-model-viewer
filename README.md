@@ -86,7 +86,7 @@ Measured with Android Studio's Profiler, using Capture System Activities (System
 
 | Device | RAM | Android version | Notes |
 |---|---|---|---|
-| [Device model] | [RAM] | [Android version] | Debug build, five models |
+| [Galaxy F06 5G] | [6 GB] | [17] | Debug build, five models |
 
 ## Trade-offs
 
@@ -101,20 +101,6 @@ Measured with Android Studio's Profiler, using Capture System Activities (System
 - The orbit camera is clamped at about ±83° pitch, so the model can't be viewed exactly from above or below.
 - Labels assume the model's root node has no transform. All five bundled files meet this.
 - Testing was done on one device. Results on a 2 to 3 GB phone may differ.
-
-## Getting started
-
-Requirements: Android Studio Ladybug (2024.2.1) or newer, JDK 17, and an Android device or emulator on API 24+.
-
-1. Clone the repository.
-2. Open the `ModelViewerCompose` folder in Android Studio.
-3. Let Gradle sync, then press **Run**.
-
-## Building a signed APK
-
-1. In Android Studio, choose **Build > Generate Signed App Bundle / APK > APK**.
-2. Create or select a keystore. Keep it out of the repository. `.gitignore` already excludes `*.jks` and `*.keystore`.
-3. Choose the `release` build variant.
 
 ## Demo
 

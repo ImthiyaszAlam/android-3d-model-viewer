@@ -127,7 +127,7 @@ fun ModelViewerScreen(viewModel: ModelViewerViewModel = viewModel()) {
                 key(card.id) {
                     ModelCard(
                         card = card,
-                        canvasDp = canvasDp,          // add this line
+                        canvasDp = canvasDp,
                         onClose = { viewModel.removeCard(card) },
                     )
                 }
@@ -187,7 +187,10 @@ private fun ModelPicker(onPick: (ModelAsset) -> Unit, onDismiss: () -> Unit) {
                             Box(
                                 modifier = Modifier
                                     .size(46.dp)
-                                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.2f), CircleShape),
+                                    .background(
+                                        MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
+                                        CircleShape
+                                    ),
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Text(

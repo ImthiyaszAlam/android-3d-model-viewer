@@ -45,9 +45,10 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.zIndex
 import com.infusory.modelviewer.model.ModelCardState
 
-private const val FRAME_INTERVAL_NS = 1_000_000_000L / 15 // cap rendering at 30 fps
+private const val FRAME_INTERVAL_NS = 1_000_000_000L / 30 // cap rendering at 30 fps
 
 @Composable
 fun ModelCard(
@@ -75,6 +76,7 @@ fun ModelCard(
 
     Box(
         modifier = modifier
+            .zIndex(card.zIndex)
             .offset(card.x.dp, card.y.dp)
             .size(card.widthDp.dp, card.heightDp.dp)
             .clip(RoundedCornerShape(12.dp))
@@ -86,7 +88,13 @@ fun ModelCard(
                 Modifier
                     .weight(1f)
                     .fillMaxWidth()
-                    .pointerInput(card, canvasDp) { cardGestures(card, density, canvasDp) },
+                    .pointerInput(card, canvasDp) {
+                        cardGestures(
+                            card,
+                            density,
+                            canvasDp
+                        )
+                    },
             ) {
                 ModelSurface(card)
                 LabelLayer(card)
@@ -176,7 +184,8 @@ private fun ControlChip(
     val shape = RoundedCornerShape(50)
     val fill = if (active) accent else Color.Transparent
     val border = if (active) accent else accent.copy(alpha = 0.45f)
-    val content = if (active) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
+    val content =
+        if (active) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
 
     Row(
         modifier = modifier
@@ -232,7 +241,6 @@ private fun IconChip(
     }
 }
 
-/** One finger drags (or rotates in interaction mode). Two or more fingers pinch (or zoom). */
 private suspend fun PointerInputScope.cardGestures(
     card: ModelCardState,
     density: Float,

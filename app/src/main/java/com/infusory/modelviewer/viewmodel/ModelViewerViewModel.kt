@@ -25,6 +25,7 @@ class ModelViewerViewModel(application: Application) : AndroidViewModel(applicat
     private val cardList = mutableStateListOf<ModelCardState>()
     private var nextId = 0L
 
+
     val cards: List<ModelCardState> get() = cardList
 
     var errorMessage by mutableStateOf<String?>(null)
@@ -54,7 +55,6 @@ class ModelViewerViewModel(application: Application) : AndroidViewModel(applicat
         }
     }
 
-    /** The first grid slot that no existing card occupies, so closed slots get reused. */
     private fun nextFreeSlot(canvasDp: Size): CardLayout.Slot {
         var index = 0
         while (true) {
@@ -72,6 +72,9 @@ class ModelViewerViewModel(application: Application) : AndroidViewModel(applicat
         cardList.remove(card)
         card.destroy()
     }
+
+
+
 
     fun clearError() {
         errorMessage = null

@@ -36,6 +36,12 @@ class ModelCardState(
     var labelTick by mutableIntStateOf(0)
         private set
 
+    var zIndex by mutableFloatStateOf(0f)
+        private set
+
+    fun raiseTo(z: Float) {
+        zIndex = z
+    }
     private var needsRender = true
 
     fun drag(deltaPx: Offset, density: Float, canvasDp: Size) {
@@ -99,6 +105,8 @@ class ModelCardState(
     }
 
     fun renderFrame() {
+        if (!needsRender) return
+        needsRender = false
         renderer.render()
         if (labelsVisible) labelTick++
     }
